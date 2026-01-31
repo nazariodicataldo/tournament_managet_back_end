@@ -167,6 +167,12 @@ trait WithValidate
                 }
                 break;
 
+            case 'datetime':
+                if ($value !== null && $value !== '' && !strtotime($value)) {
+                    return $customMessage ?? "Il campo {$field} deve essere una data";
+                }
+                break;
+
             case 'email':
                 if ($value !== null && $value !== '' && !filter_var($value, FILTER_VALIDATE_EMAIL)) {
                     return $customMessage ?? "Il campo {$field} deve essere un'email valida";
