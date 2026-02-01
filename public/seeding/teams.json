@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Sassuolo",
+    "color": "#f0f0f0",
+    "icon": "flower"
+  },
+  {
+    "name": "Lazio",
+    "color": "#0f0f0f",
+    "icon": "block"
+  }
+]

@@ -84,4 +84,8 @@ class Player extends BaseModel {
         return $result ? new static($result[0]) : null;
     }
 
+    protected function team() {
+        return $this->belongsTo(Team::class);
+    }
+
 }

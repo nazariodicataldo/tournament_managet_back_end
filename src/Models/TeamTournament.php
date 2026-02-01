@@ -45,4 +45,52 @@ class TeamTournament extends BaseModel {
         ];
     }
 
+    public static function findByTournamentAndTeam(int $tournament_id, int $team_id): ?static
+    {
+        $result = DB::select(
+            "SELECT * FROM " . static::getTableName() . " WHERE tournament_id = :tournament_id AND team_id = :team_id",
+            [
+                'tournament_id' => $tournament_id,
+                'team_id' => $team_id
+            ]
+        );
+        return !empty($result) ? new static($result[0]) : null;
+    }
+
+    public function save(): void
+    {
+        $existing = static::findByTournamentAndTeam($this->tournament_id, $this->team_id);
+
+        $bindings = array_filter($this->toArray(), fn($key) => $key !== 'id' && $key !== 'created_at' && $key !== 'updated_at', ARRAY_FILTER_USE_KEY);
+        $columns = array_keys($bindings);
+        $placeholders = array_map(fn($col) => ":$col", $columns);
+
+        if ($existing === null) {
+            // INSERT
+            DB::insert("INSERT INTO " . static::getTableName() . "(" . implode(', ', $columns) . ") VALUES (" . implode(', ', $placeholders) . ")", $bindings);
+        } else {
+            // UPDATE
+            $bindings['updated_at'] = date('Y-m-d H:i:s');
+            $columns[] = 'updated_at';
+            $columnWithValues = array_map(fn($col) => "{$col} = :{$col}", $columns);
+            DB::update("UPDATE " . static::getTableName() . " SET " . implode(', ', $columnWithValues) . " WHERE tournament_id = :tournament_id AND team_id = :team_id", $bindings);
+        }
+    }
+
+    public function delete(): int
+    {
+        return DB::delete("DELETE FROM " . static::getTableName() . " WHERE tournament_id = :tournament_id AND team_id = :team_id", [
+            "tournament_id" => $this->tournament_id,
+            "team_id" => $this->team_id
+        ]);
+    }
+
+    protected function team() {
+        return $this->belongsTo(Team::class);
+    }
+
+    protected function tournament() {
+        return $this->belongsTo(Tournament::class);
+    }
+
 }

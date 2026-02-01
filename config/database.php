@@ -19,7 +19,7 @@ return [
     // Configurazione per MySQL/PostgreSQL
     'host' => 'localhost',
     'port' => 5432, // 3306 per MySQL, 5432 per PostgreSQL
-    'database' => 'my_db',
+    'database' => 'torneo_calcio',
     'username' => 'postgres',
     'password' => 'postgres',
     //'charset' => 'utf8mb4', // Solo per MySQL

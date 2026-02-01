@@ -68,7 +68,7 @@ try {
     }
     
     Response::error(
-        'Errore durante l\'inizializzazione: ' . $message,
+        'Errore durante l\'inizializzazione: ' . $message .  " " . $e->getFile() . " " . $e->getLine(),
         Response::HTTP_INTERNAL_SERVER_ERROR
     )->send();
 }

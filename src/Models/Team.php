@@ -42,4 +42,26 @@ class Team extends BaseModel {
         return $result ? new static($result[0]) : null;
     }
 
+    public function players() {
+        return $this->hasMany(Player::class);
+    }
+
+    protected function teamTournaments() {
+        return $this->hasMany(TeamTournament::class);
+    }
+
+    public function matchesAsTeamA()
+    {
+        return $this->hasMany(Game::class, 'team_a_id');
+    }
+
+    public function matchesAsTeamB()
+    {
+        return $this->hasMany(Game::class, 'team_b_id');
+    }
+
+    public function matchesWon()
+    {
+        return $this->hasMany(Game::class, 'winner_id');
+    }
 }

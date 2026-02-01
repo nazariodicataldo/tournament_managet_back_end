@@ -54,7 +54,7 @@ abstract class BaseModel
     /**
      * Ottiene il nome della tabella
      */
-    protected static function getTableName(): string
+    public static function getTableName(): string
     {
         return static::$table ?? static::$collection;
     }
