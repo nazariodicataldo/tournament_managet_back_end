@@ -1,12 +1,121 @@
 [
-  {
-    "name": "Sassuolo",
-    "color": "#f0f0f0",
-    "icon": "flower"
-  },
-  {
-    "name": "Lazio",
-    "color": "#0f0f0f",
-    "icon": "block"
-  }
+  { "first_name": "Marco", "last_name": "Rossi", "role": "portiere", "number": 1, "team_id": 5 },
+  { "first_name": "Luca", "last_name": "Bianchi", "role": "difensore", "number": 4, "team_id": 5 },
+  { "first_name": "Andrea", "last_name": "Conti", "role": "centrocampista", "number": 8, "team_id": 5 },
+  { "first_name": "Davide", "last_name": "Sala", "role": "centrocampista", "number": 10, "team_id": 5 },
+  { "first_name": "Matteo", "last_name": "Gallo", "role": "attaccante", "number": 9, "team_id": 5 },
+
+  { "first_name": "Giulio", "last_name": "Ferrari", "role": "portiere", "number": 1, "team_id": 6},
+  { "first_name": "Paolo", "last_name": "Marini", "role": "difensore", "number": 5, "team_id": 6 },
+  { "first_name": "Simone", "last_name": "Ricci", "role": "centrocampista", "number": 7, "team_id": 6 },
+  { "first_name": "Alessio", "last_name": "De Luca", "role": "centrocampista", "number": 11, "team_id": 6 },
+  { "first_name": "Nicola", "last_name": "Pellegrini", "role": "attaccante", "number": 9, "team_id": 6 },
+
+  { "first_name": "Stefano", "last_name": "Manca", "role": "portiere", "number": 1, "team_id": 7 },
+  { "first_name": "Fabio", "last_name": "Serra", "role": "difensore", "number": 3, "team_id": 7 },
+  { "first_name": "Daniele", "last_name": "Piras", "role": "centrocampista", "number": 6, "team_id": 7 },
+  { "first_name": "Giorgio", "last_name": "Lai", "role": "centrocampista", "number": 8, "team_id": 7 },
+  { "first_name": "Antonio", "last_name": "Meloni", "role": "attaccante", "number": 9, "team_id": 7 },
+
+  { "first_name": "Leonardo", "last_name": "Fabbri", "role": "portiere", "number": 1, "team_id": 8 },
+  { "first_name": "Riccardo", "last_name": "Costa", "role": "difensore", "number": 2, "team_id": 8 },
+  { "first_name": "Tommaso", "last_name": "Greco", "role": "centrocampista", "number": 7, "team_id": 8 },
+  { "first_name": "Emanuele", "last_name": "Rinaldi", "role": "centrocampista", "number": 10, "team_id": 8 },
+  { "first_name": "Federico", "last_name": "Marchetti", "role": "attaccante", "number": 9, "team_id": 8 },
+
+  { "first_name": "Michele", "last_name": "Romano", "role": "portiere", "number": 1, "team_id": 9 },
+  { "first_name": "Alberto", "last_name": "Moretti", "role": "difensore", "number": 4, "team_id": 9 },
+  { "first_name": "Filippo", "last_name": "Donati", "role": "centrocampista", "number": 6, "team_id": 9 },
+  { "first_name": "Christian", "last_name": "Bernardi", "role": "centrocampista", "number": 11, "team_id": 9 },
+  { "first_name": "Giacomo", "last_name": "Testa", "role": "attaccante", "number": 9, "team_id": 9 },
+
+  { "first_name": "Enrico", "last_name": "Palmieri", "role": "portiere", "number": 1, "team_id": 10 },
+  { "first_name": "Valerio", "last_name": "Santoro", "role": "difensore", "number": 5, "team_id": 10 },
+  { "first_name": "Niccolò", "last_name": "Colombo", "role": "centrocampista", "number": 8, "team_id": 10 },
+  { "first_name": "Pietro", "last_name": "Ruggieri", "role": "centrocampista", "number": 10, "team_id": 10 },
+  { "first_name": "Samuel", "last_name": "Fiore", "role": "attaccante", "number": 9, "team_id": 10 },
+
+  { "first_name": "Davide", "last_name": "Parodi", "role": "portiere", "number": 1, "team_id": 11 },
+  { "first_name": "Andrea", "last_name": "Costa", "role": "difensore", "number": 3, "team_id":11 },
+  { "first_name": "Lorenzo", "last_name": "Ghiglione", "role": "centrocampista", "number": 7, "team_id": 11 },
+  { "first_name": "Matias", "last_name": "Badelj", "role": "centrocampista", "number": 11, "team_id": 11 },
+  { "first_name": "Kevin", "last_name": "Strootman", "role": "attaccante", "number": 9, "team_id": 11 },
+
+  { "first_name": "Samir", "last_name": "Handanovic", "role": "portiere", "number": 1, "team_id": 12 },
+  { "first_name": "Alessandro", "last_name": "Bastoni", "role": "difensore", "number": 95, "team_id": 12 },
+  { "first_name": "Hakan", "last_name": "Calhanoglu", "role": "centrocampista", "number": 20, "team_id": 12 },
+  { "first_name": "Nicolo", "last_name": "Barella", "role": "centrocampista", "number": 23, "team_id": 12 },
+  { "first_name": "Lautaro", "last_name": "Martinez", "role": "attaccante", "number": 10, "team_id": 12 },
+
+  { "first_name": "Wojciech", "last_name": "Szczesny", "role": "portiere", "number": 1, "team_id": 13 },
+  { "first_name": "Danilo", "last_name": "Luiz", "role": "difensore", "number": 6, "team_id": 13 },
+  { "first_name": "Manuel", "last_name": "Locatelli", "role": "centrocampista", "number": 5, "team_id": 13 },
+  { "first_name": "Adrien", "last_name": "Rabiot", "role": "centrocampista", "number": 25, "team_id": 13 },
+  { "first_name": "Dusan", "last_name": "Vlahovic", "role": "attaccante", "number": 9, "team_id": 13 },
+
+  { "first_name": "Ivan", "last_name": "Provedel", "role": "portiere", "number": 1, "team_id": 14 },
+  { "first_name": "Manuel", "last_name": "Lazzari", "role": "difensore", "number": 29, "team_id": 14 },
+  { "first_name": "Luis", "last_name": "Alberto", "role": "centrocampista", "number": 10, "team_id": 14 },
+  { "first_name": "Matteo", "last_name": "Guendouzi", "role": "centrocampista", "number": 8, "team_id": 14 },
+  { "first_name": "Ciro", "last_name": "Immobile", "role": "attaccante", "number": 17, "team_id": 14 },
+
+  { "first_name": "Alex", "last_name": "Meret", "role": "portiere", "number": 1, "team_id": 15 },
+  { "first_name": "Giovanni", "last_name": "Di Lorenzo", "role": "difensore", "number": 22, "team_id": 15 },
+  { "first_name": "Stanislav", "last_name": "Lobotka", "role": "centrocampista", "number": 68, "team_id": 15 },
+  { "first_name": "Piotr", "last_name": "Zielinski", "role": "centrocampista", "number": 20, "team_id": 15 },
+  { "first_name": "Victor", "last_name": "Osimhen", "role": "attaccante", "number": 9, "team_id": 15 },
+
+  { "first_name": "Mike", "last_name": "Maignan", "role": "portiere", "number": 16, "team_id": 16 },
+  { "first_name": "Theo", "last_name": "Hernandez", "role": "difensore", "number": 19, "team_id": 16 },
+  { "first_name": "Ismael", "last_name": "Bennacer", "role": "centrocampista", "number": 4, "team_id": 16 },
+  { "first_name": "Ruben", "last_name": "Loftus-Cheek", "role": "centrocampista", "number": 8, "team_id": 16 },
+  { "first_name": "Rafael", "last_name": "Leao", "role": "attaccante", "number": 10, "team_id": 16 },
+
+  { "first_name": "Rui", "last_name": "Patricio", "role": "portiere", "number": 1, "team_id": 17 },
+  { "first_name": "Gianluca", "last_name": "Mancini", "role": "difensore", "number": 23, "team_id": 17 },
+  { "first_name": "Lorenzo", "last_name": "Pellegrini", "role": "centrocampista", "number": 7, "team_id": 17 },
+  { "first_name": "Leandro", "last_name": "Paredes", "role": "centrocampista", "number": 16, "team_id": 17 },
+  { "first_name": "Paulo", "last_name": "Dybala", "role": "attaccante", "number": 21, "team_id": 17 },
+
+  { "first_name": "Vanja", "last_name": "Milinkovic-Savic", "role": "portiere", "number": 32, "team_id": 18 },
+  { "first_name": "Alessandro", "last_name": "Buongiorno", "role": "difensore", "number": 4, "team_id": 18 },
+  { "first_name": "Samuele", "last_name": "Ricci", "role": "centrocampista", "number": 28, "team_id": 18 },
+  { "first_name": "Nikola", "last_name": "Vlasic", "role": "centrocampista", "number": 16, "team_id": 18 },
+  { "first_name": "Antonio", "last_name": "Sanabria", "role": "attaccante", "number": 9, "team_id": 18 },
+
+  { "first_name": "Marco", "last_name": "Silvestri", "role": "portiere", "number": 1, "team_id": 19 },
+  { "first_name": "Rodrigo", "last_name": "Becao", "role": "difensore", "number": 50, "team_id": 19 },
+  { "first_name": "Walace", "last_name": "Souza", "role": "centrocampista", "number": 5, "team_id": 19 },
+  { "first_name": "Lazar", "last_name": "Samardzic", "role": "centrocampista", "number": 24, "team_id": 19 },
+  { "first_name": "Beto", "last_name": "Betuncal", "role": "attaccante", "number": 9, "team_id": 19 },
+
+  { "first_name": "Guglielmo", "last_name": "Vicario", "role": "portiere", "number": 13, "team_id": 20 },
+  { "first_name": "Sebastiano", "last_name": "Luperto", "role": "difensore", "number": 33, "team_id": 20 },
+  { "first_name": "Filippo", "last_name": "Baldanzi", "role": "centrocampista", "number": 35, "team_id": 20 },
+  { "first_name": "Alberto", "last_name": "Grassi", "role": "centrocampista", "number": 5, "team_id": 20 },
+  { "first_name": "Francesco", "last_name": "Caputo", "role": "attaccante", "number": 10, "team_id": 20 },
+
+  { "first_name": "Lukasz", "last_name": "Skorupski", "role": "portiere", "number": 28, "team_id": 21 },
+  { "first_name": "Stefan", "last_name": "Posch", "role": "difensore", "number": 3, "team_id": 21 },
+  { "first_name": "Lewis", "last_name": "Ferguson", "role": "centrocampista", "number": 19, "team_id": 21 },
+  { "first_name": "Riccardo", "last_name": "Orsolini", "role": "centrocampista", "number": 7, "team_id": 21 },
+  { "first_name": "Joshua", "last_name": "Zirkzee", "role": "attaccante", "number": 9, "team_id": 21 },
+
+  { "first_name": "Juan", "last_name": "Musso", "role": "portiere", "number": 1, "team_id": 22 },
+  { "first_name": "Rafael", "last_name": "Toloi", "role": "difensore", "number": 2, "team_id": 22 },
+  { "first_name": "Teun", "last_name": "Koopmeiners", "role": "centrocampista", "number": 7, "team_id": 22 },
+  { "first_name": "Mario", "last_name": "Pasalic", "role": "centrocampista", "number": 88, "team_id": 22 },
+  { "first_name": "Gianluca", "last_name": "Scamacca", "role": "attaccante", "number": 9, "team_id": 22 },
+
+  { "first_name": "Wladimiro", "last_name": "Falcone", "role": "portiere", "number": 30, "team_id": 23 },
+  { "first_name": "Federico", "last_name": "Baschirotto", "role": "difensore", "number": 6, "team_id": 23 },
+  { "first_name": "Ylber", "last_name": "Ramadani", "role": "centrocampista", "number": 20, "team_id": 23 },
+  { "first_name": "Hamza", "last_name": "Rafia", "role": "centrocampista", "number": 8, "team_id": 23 },
+  { "first_name": "Nikola", "last_name": "Krstovic", "role": "attaccante", "number": 9, "team_id": 23 },
+
+  { "first_name": "Vincenzo", "last_name": "Fiorillo", "role": "portiere", "number": 1, "team_id": 24 },
+  { "first_name": "Luca", "last_name": "Ranieri", "role": "difensore", "number": 69, "team_id": 24 },
+  { "first_name": "Tommaso", "last_name": "Baldanzi", "role": "centrocampista", "number": 10, "team_id": 24 },
+  { "first_name": "Gaetano", "last_name": "Castrovilli", "role": "centrocampista", "number": 17, "team_id": 24 },
+  { "first_name": "Lucas", "last_name": "Beltran", "role": "attaccante", "number": 9, "team_id": 24 }
 ]

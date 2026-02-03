@@ -113,7 +113,7 @@ class Game extends BaseModel {
                     }
                 }
             }],
-            "team_a_id" => ['required', 'numeric',"min:1", function($field, $value, $data) {
+            "team_a_id" => ['sometimes', 'numeric',"min:1", function($field, $value, $data) {
                 //Validazione sulla squadra A: deve esistere e deve essere diversa dalla squadra B
                 if($value !== null && $value !== '') {
                     //Verifico che le due squadre sono diverse
@@ -125,7 +125,7 @@ class Game extends BaseModel {
                     return $team === null ? "La squadra non esiste" : null; 
                 }
             }],
-            "team_b_id" => ['required', 'numeric',"min:1", function($field, $value, $data) {
+            "team_b_id" => ['sometimes', 'numeric',"min:1", function($field, $value, $data) {
                 //Validazione sulla squadra B: deve esistere e deve essere diversa dalla squadra A
                 if($value !== null && $value !== '') {
                     //Verifico che le due squadre sono diverse
@@ -172,7 +172,7 @@ class Game extends BaseModel {
                 if($value !== null && $value !== '') {
 
                     //Verifico che next_game_id sia diverso dall'id della partita corrente
-                    if((int)$value === (int)$data['next_game_id']) {
+                    if((int)$value === (int)$data['id']) {
                         return "La partita seguente deve essere diversa dalla partita corrente";
                     }
                     $game = Game::find((int)$value);

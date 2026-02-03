@@ -56,6 +56,9 @@ Router::post('/players', function () {
             return;
         }
 
+        //rendo il ruolo del giocatore in lowercase
+        $data['role'] = strtolower(trim($data['role']));
+
         $player = Player::create($data);
 
         Response::success($player, Response::HTTP_CREATED, "Giocatore creato con successo")->send();
@@ -93,6 +96,7 @@ Router::post('/players/generate', function () {
 
         //Prendo i dati dal Json
         $filename = "./seeding/players.json";
+
 
         //Verifico se il file esiste
         if (!file_exists($filename)) {
@@ -149,7 +153,7 @@ Router::match(['put', 'patch'], '/players/{id}', function($id) {
             Response::error('Giocatore non trovato', Response::HTTP_NOT_FOUND)->send();
         }
 
-        $errors = Player::validate(array_merge($data, ['id' => $id]));
+        $errors = Player::validate(array_merge($player->toArray(), $data));
         if (!empty($errors)) {
             Response::error('Errore di validazione', Response::HTTP_BAD_REQUEST, $errors)->send();
             return;

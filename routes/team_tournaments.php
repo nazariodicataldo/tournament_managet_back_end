@@ -6,7 +6,7 @@
 
 /* Routes per gestione giocatori */
 
-
+use App\Database\DB;
 use App\Utils\Response;
 use App\Models\Player;
 use App\Models\Team;
@@ -58,6 +58,14 @@ Router::post('/tournaments/{id}/teams', function ($id) {
 
         if ($tournament === null) {
             Response::error("Torneo non trovato", Response::HTTP_NOT_FOUND)->send();
+            return;
+        }
+
+        //Verifico se il torneo ha raggiunto il numero di squadre
+        $teams_count = count(TeamTournament::where('tournament_id', '=', $id)); //numero di record che hanno l'id del torneo
+
+        if($teams_count === $tournament->participants_number) {
+            Response::error('Impossibile iscrivere la squadra. Il torneo ha raggiunto il numero massimo di partecipanti.', Response::HTTP_BAD_REQUEST)->send();
             return;
         }
 

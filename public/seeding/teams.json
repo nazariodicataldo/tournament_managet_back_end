@@ -1,12 +1,22 @@
 [
-  {
-    "name": "Sassuolo",
-    "color": "#f0f0f0",
-    "icon": "flower"
-  },
-  {
-    "name": "Lazio",
-    "color": "#0f0f0f",
-    "icon": "block"
-  }
+  { "name": "Atalanta", "color": "#1e4fa1", "icon": "mountain" },
+  { "name": "Bologna", "color": "#7b1e1e", "icon": "tower" },
+  { "name": "Cagliari", "color": "#a00000", "icon": "shield" },
+  { "name": "Empoli", "color": "#1c5fa8", "icon": "star" },
+  { "name": "Fiorentina", "color": "#6a0dad", "icon": "lily" },
+  { "name": "Frosinone", "color": "#0047ab", "icon": "lion" },
+  { "name": "Genoa", "color": "#8b0000", "icon": "griffin" },
+  { "name": "Inter", "color": "#0b1c2d", "icon": "snake" },
+  { "name": "Juventus", "color": "#000000", "icon": "zebra" },
+  { "name": "Lazio", "color": "#87ceeb", "icon": "eagle" },
+  { "name": "Lecce", "color": "#ffd700", "icon": "sun" },
+  { "name": "Milan", "color": "#8b0000", "icon": "devil" },
+  { "name": "Monza", "color": "#b11226", "icon": "crown" },
+  { "name": "Napoli", "color": "#1e90ff", "icon": "wave" },
+  { "name": "Roma", "color": "#7a0c0c", "icon": "wolf" },
+  { "name": "Salernitana", "color": "#6b0000", "icon": "anchor" },
+  { "name": "Sassuolo", "color": "#2e8b57", "icon": "leaf" },
+  { "name": "Torino", "color": "#800000", "icon": "bull" },
+  { "name": "Udinese", "color": "#2f2f2f", "icon": "hawk" },
+  { "name": "Verona", "color": "#f5c400", "icon": "ladder" }
 ]
