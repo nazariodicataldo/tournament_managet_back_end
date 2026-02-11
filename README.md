@@ -1,6 +1,6 @@
 # Tournament Manager Back End
 
-Back End della Web App Tournament Manger per gestire sia l'archiviazione di tornei di calcio, squadre e calciatori e sia la generazione automatica degli abbinamenti che l'avanzamento delle squadre vincitrici nel torneo. 
+Back End della Web App Tournament Manger per gestire sia l'archiviazione di tornei di calcio, squadre e calciatori e sia la generazione automatica degli abbinamenti che l'avanzamento delle squadre vincitrici nel torneo. n
 
 ## Installazione
 
