@@ -9,6 +9,7 @@
 
 use App\Utils\Response;
 use App\Models\Player;
+use App\Database\DB;
 use App\Utils\Request;
 use Pecee\SimpleRouter\SimpleRouter as Router;
 
@@ -17,10 +18,46 @@ use Pecee\SimpleRouter\SimpleRouter as Router;
  */
 Router::get('/players', function () {
     try {
-        $players = Player::all();
-        Response::success($players)->send();
+        $request = new Request();
+
+        $name = $request->getParam('search');
+        if($name !== null) {
+            $players = Player::where("first_name", '=', $name);
+        } else {
+            $players = Player::all();
+        }
+
+        //Mi prendo la squadra collegato al giocatore
+        $result = []; //array di appoggio
+        foreach($players as $player) {
+            $player_array = $player->toArray(); //converto l'oggetto in array associativo
+            $team = $player->team(); //mi prendo la squadra collegata al giocatore
+            $player_array['team'] = $team; 
+
+            $result[] = $player_array; //salvo il nuovo array di squadre nell'array di appoggio
+        }
+
+        //Sorting per Id del giocatore
+        usort($result, fn($a, $b) => $a['id'] <=> $b['id']);
+
+
+        Response::success($result)->send();
+
     } catch (\Exception $e) {
         Response::error('Errore nel recupero della lista giocatori: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
+    }
+});
+
+/**
+ * GET /api/players/free_agents - Lista giocatori liberi
+ */
+Router::get('/players/free_agents', function () {
+    try {
+        $players = DB::select("SELECT * FROM players WHERE team_id IS NULL");
+
+        Response::success($players)->send();
+    } catch (\Exception $e) {
+        Response::error('Errore nel recupero della lista giocatori liberi: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
     }
 });
 
@@ -48,6 +85,11 @@ Router::post('/players', function () {
     try {
         $request = new Request();
         $data = $request->json();
+
+        //Se il team_id dovesse essere 0, imposto a null
+        if(isset($data['team_id']) && $data['team_id'] === 0) {
+            $data['team_id'] = null;
+        } 
 
         // Validazione
         $errors = Player::validate($data);

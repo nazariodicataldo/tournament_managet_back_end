@@ -11,7 +11,7 @@ use App\Utils\Response;
 Router::get('/', function() {
     Response::success([
         'message' => 'Benvenuto nella REST API',
-        'version' => '1.3.0',
+        'version' => '1.3.2',
     ])->send();
 });
 

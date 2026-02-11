@@ -29,7 +29,25 @@ class TeamTournament extends BaseModel {
                     $team = Team::find((int)$value);
 
                     //Se il team non esiste va in errore
-                    return $team === null ? "Squadra inesistente" : null;
+                    if($team === null) {
+                        return "Squadra inesistente";
+                    } 
+
+                    //Verifico se la squadra è stata già iscritta al torneo
+                    $is_already_registered = TeamTournament::findByTournamentAndTeam((int)$data['tournament_id'], $value);
+
+                    //Se ritorna un oggetto, vuol dire che la squadra già esiste
+                    if($is_already_registered !== null) {
+                        return "Squadra già iscritta al torneo";
+                    }
+
+                    //se il team esiste, esso deve avere almeno 5 giocatori in rosa per iscriversi
+                    $players = $team->players(); //mi prendo i giocatori collegati alla squadra
+
+                    //verifico quanti giocatori sono presente e se sono meno di 5, va in errore
+                    if(count($players) < 5) {
+                        return "La squadra deve essere composta da almeno 5 giocatori per essere iscritta al torneo";
+                    }
                 }
 
             }],

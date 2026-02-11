@@ -37,9 +37,41 @@ Router::get('/tournaments/{id}/teams', function ($id) {
             $team_tournaments_data = $t->toArray();
             $team = Team::find($t->team_id);
             if ($team !== null) {
-                $team_tournaments_data['teams'] = $team->toArray();
+                $team_tournaments_data['team'] = $team->toArray(); //Mi prendo l'oggetto Team
             }
             $result[] = $team_tournaments_data;
+        }
+
+        Response::success($result)->send();
+    } catch (\Exception $e) {
+        Response::error('Errore nel recupero delle squadre iscritte al torneo: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
+    }
+});
+
+/**
+ * GET /api/tournaments/{id}/free_teams - Lista di squadre non ancora iscritte al torneo 
+ */
+Router::get('/tournaments/{id}/free_teams', function ($id) {
+    try {
+        //Mi recupero il torneo e verifico che esiste
+        $tournament = Tournament::find($id);
+
+        if ($tournament === null) {
+            Response::error("Torneo non trovato", Response::HTTP_NOT_FOUND)->send();
+            return;
+        }
+
+        //Mi prendo le squadre che non sono iscritte al torneo, filtrando per l'id del torneo
+        $free_teams = DB::select("SELECT id FROM teams WHERE id NOT IN 
+            (SELECT team_id FROM team_tournaments WHERE tournament_id = :tournament_id)", [
+                    "tournament_id" => (int)$id
+                ]);
+
+        //Itero sull'array associativo risultante
+        $result = [];
+        foreach ($free_teams as $free_team) {
+            $team = Team::find($free_team['id']); //mi prendo l'oggetto team dal team_id
+            $result[] = $team;
         }
 
         Response::success($result)->send();
@@ -97,9 +129,13 @@ Router::post('/tournaments/{id}/teams', function ($id) {
             return;
         }
 
-        $team_tournaments = TeamTournament::create($data);
+        $team_tournament = TeamTournament::create($data);
 
-        Response::success($team_tournaments, Response::HTTP_CREATED, "Squadra iscritta al torneo con successo")->send();
+        $team_tournament_data = $team_tournament->toArray();
+
+        $team_tournament_data['team'] = $team->toArray();
+
+        Response::success($team_tournament_data, Response::HTTP_CREATED, "Squadra iscritta al torneo con successo")->send();
     } catch (\Exception $e) {
         Response::error("Errore durante l'iscrizione della squadra al torneo: " . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
     }

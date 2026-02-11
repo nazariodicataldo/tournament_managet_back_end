@@ -8,6 +8,7 @@
 
 use App\Database\DB;
 use App\Models\Game;
+use App\Models\Team;
 use App\Models\TeamTournament;
 use App\Utils\Response;
 use App\Models\Tournament;
@@ -19,8 +20,49 @@ use Pecee\SimpleRouter\SimpleRouter as Router;
  */
 Router::get('/tournaments', function () {
     try {
-        $tournaments = Tournament::all();
-        Response::success($tournaments)->send();
+        $request = new Request();
+        $status = $request->getParam('status');
+
+        if ($status !== null) {
+
+            $tournaments = Tournament::where('status', '=', $status);
+
+            $result = [];
+            foreach($tournaments as $tournament) {
+                $winner = DB::select("SELECT winner_id FROM " . Game::getTableName() . " WHERE tournament_id = :tournament_id AND round = 'finale' ", [
+                    "tournament_id" => (int)$tournament->id
+                ]);
+
+                $winner = array_values($winner)[0]['winner_id']; //mi prendo l'id della squadra vincitrice
+
+                if($winner === null) {
+                    Response::error("Vincitore non ancora decretato", Response::HTTP_NOT_FOUND)->send();
+                } 
+
+                $team = Team::find($winner);
+
+                if($team === null) {
+                    Response::error("Squadra non trovata", Response::HTTP_NOT_FOUND)->send();
+                } 
+
+                $tournament_array = $tournament->toArray();
+
+                $tournament_array['winner'] = $team;
+
+                $result[] = $tournament_array;
+            }
+
+            //Ordino gli array per Id
+            usort($result, fn($a, $b) => $a['id'] <=> $b['id']);
+
+        } else {
+            $result = Tournament::all();
+
+            //Ordino gli array per Id
+            usort($result, fn($a, $b) => $a->id <=> $b->id);
+        }
+
+        Response::success($result)->send();
     } catch (\Exception $e) {
         Response::error('Errore nel recupero della lista tornei: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
     }
@@ -44,6 +86,134 @@ Router::get('/tournaments/{id}', function ($id) {
 });
 
 /**
+ * GET /api/tournaments/{id}/games - Lista partite di un torneo per id
+ */
+Router::get('/tournaments/{id}/games', function ($id) {
+    try {
+        $tournament = Tournament::find($id);
+
+        if($tournament === null) {
+            Response::error('Torneo non trovato', Response::HTTP_NOT_FOUND)->send();
+        }
+
+        $games = $tournament->games(); //mi prendo i giocatori collegati alla squadra
+
+        $result = [];
+        foreach($games as $game) {
+            $game_array = $game->toArray();
+            $game_array['team_a'] = $game->teamA();
+            $game_array['team_b'] = $game->teamB();
+            $game_array['winner'] = $game->winner();
+
+            $result[] = $game_array;
+        }
+
+        usort($result, fn($a, $b) => $a['id'] <=> $b['id']); //sorting dell'array per id
+        Response::success($result)->send();
+    } catch (\Exception $e) {
+        Response::error('Errore nel recupero della lista tornei: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
+    }
+});
+
+/**
+ * GET /api/tournaments/{id}/rounds - Lista di tutti i rounds di un torneo
+ */
+Router::get('/tournaments/{id}/rounds', function ($id) {
+    try {
+        $tournament = Tournament::find($id);
+
+        if($tournament === null) {
+            Response::error('Torneo non trovato', Response::HTTP_NOT_FOUND)->send();
+        }
+
+        $rounds = DB::select("SELECT round FROM " . Game::getTableName() . " WHERE tournament_id = :tournament_id GROUP BY round ORDER BY count(round) DESC", [
+            "tournament_id" => (int)$id
+        ]);
+        Response::success($rounds)->send();
+    } catch (\Exception $e) {
+        Response::error('Errore nel recupero della lista tornei: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
+    }
+});
+
+/**
+ * GET /api/tournaments/{id}/dashboard - Ritorna tutte le statistiche sul torneo
+ * - squadra vincitrice (se esiste)
+ * - goal totali 
+ * - partite giocate
+ * - ultima partita giocata
+ */
+Router::get('/tournaments/{id}/dashboard', function ($id) {
+    try {
+        $tournament = Tournament::find($id);
+
+        if($tournament === null) {
+            Response::error('Torneo non trovato', Response::HTTP_NOT_FOUND)->send();
+        }
+
+        /* Array risultante */
+        $result = []; 
+
+        /* Mi prendo il vincitore */
+        $winner = DB::select("SELECT winner_id FROM " . Game::getTableName() . " WHERE tournament_id = :tournament_id AND round = 'finale' ", [
+            "tournament_id" => (int)$id
+        ]);
+
+        $winner = array_values($winner)[0]['winner_id']; //mi prendo l'id della squadra vincitrice
+
+        /* if($winner === null) {
+            Response::error("Vincitore non ancora decretato", Response::HTTP_NOT_FOUND)->send();
+        }  */
+
+        $team = $winner ? Team::find($winner) : null;
+
+        /* if($team === null) {
+            Response::error("Squadra non trovata", Response::HTTP_NOT_FOUND)->send();
+        }  */
+
+        $result['winner'] = $team; //Imposto all'array il team vincente
+
+        /* Mi prendo il numero di goal segnati */
+        $goals = DB::select("SELECT SUM(goal_a) + SUM(goal_b) AS total_goals FROM " . Game::getTableName() . " WHERE tournament_id = :tournament_id", [
+            "tournament_id" => $tournament->id
+        ]);
+
+        $goals = array_values($goals)[0]['total_goals'];
+
+        $result['total_goals'] = $goals;
+
+        /* Mi prendo il numero di partite giocate */
+        $played_match = DB::select("SELECT COUNT(winner_id) FROM " . Game::getTableName() . " WHERE tournament_id = :tournament_id", [
+            "tournament_id" => $tournament->id
+        ]);
+
+        $played_match = array_values($played_match)[0]['count'];
+
+        $result['count'] = $played_match;
+
+        /* Mi prendo l'ultimo match giocato */
+        $last_game = DB::select("SELECT * FROM games WHERE tournament_id = :tournament_id AND winner_id IS NOT NULL ORDER BY updated_at DESC limit 1", [
+            "tournament_id" => $tournament->id
+        ]);
+
+        //Se c'è almeno un match giocato, me lo salvo nell'array
+        if(!empty($last_game)) {
+            $last_game = array_values($last_game)[0];
+            $last_game['team_a'] = Team::find($last_game['team_a_id']);
+            $last_game['team_b'] = Team::find($last_game['team_b_id']);
+    
+            $result['last_game'] = $last_game;
+        } else {
+            //altrimenti ritorno null, se non c'è ancora una partita giocata
+            $result['last_game'] = null;
+        }
+
+        Response::success($result)->send();
+    } catch (\Exception $e) {
+        Response::error('Errore nel recupero della lista tornei: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
+    }
+});
+
+/**
  * POST /api/tournaments - Crea nuovo torneo
  */
 Router::post('/tournaments', function () {
@@ -59,7 +229,12 @@ Router::post('/tournaments', function () {
         }
 
         //Modifico lo status in lowercase per avere maggiore coerenza
-        $data['status'] = strtolower(trim($data['status']));
+        if(isset($data['status'])) $data['status'] = strtolower(trim($data['status']));
+
+        //Se non è impostata, imposto lo status draft
+        if(!isset($data['status'])) {
+            $data['status'] = Tournament::STATUS_DRAFT;
+        }
 
         $tournament = Tournament::create($data);
 
@@ -90,7 +265,7 @@ Router::match(['put', 'patch'], '/tournaments/{id}', function($id) {
             Response::error('Errore di validazione', Response::HTTP_BAD_REQUEST, $errors)->send();
             return;
         }
-
+ 
         //Se l'utente volesse cambiare il numero di partecipanti, prima mi assicuro che il torneo sia nello status draft
         //Poi rimuovo tutti i record con lo stesso tournament_id e poi rigenero le partite, chiamando la funzione
 
@@ -156,19 +331,23 @@ function selectLeafs(int $tournament_id):array {
 
 //Funzione che genera gli accoppiamenti per il primo round
 //Viene invocata non appena lo status del torneo diventa ready
-function generateFirstRound(Tournament $tournament) {
+function generateFirstRound(Tournament $tournament):void {
     //Verifico che il numero di partecipanti sia stato rispettato
-    $teams = TeamTournament::where('tournament_id', '=', (int)$tournament->id);
+    $tournaments = TeamTournament::where('tournament_id', '=', (int)$tournament->id);
 
-    if(count($teams) !== $tournament->participants_number) {
+    if(count($tournaments) !== $tournament->participants_number) {
         Response::error("Numero di partecipanti inferiori a quello richiesto: $tournament->participants_number", Response::HTTP_BAD_REQUEST)->send();
         return;
     }
 
+    //Mi prendo i team_tournaments, filtrando per l'id del torneo
+    $team_tournaments = TeamTournament::where('tournament_id', '=', $tournament->id);
+
     //Mi prendo tutte le squadre collegate al torneo
-    $teams = array_map(function($item) {
-            return $item->team_id;
-        }, $teams);
+    $teams = [];
+    foreach($team_tournaments as $partecipation) {
+        $teams[] = $partecipation->team_id;
+    }
 
     //Trasformo l'array casuale
     shuffle($teams);
@@ -215,15 +394,13 @@ function setMatchStart(string $round, int $tournament_year): string {
         default :
             $datetime->modify("+$new_year years");
             return $datetime->format('d-m-Y H:i');
-    }
-
-    
+    }    
 }
 
 //Funzione che gestisce l'aggiornamento dei numeri dei partecipanti di un torneo
 //Come primo parametro accetta il nuovo valore da andare ad aggiornare
 //Come secondo, l'oggetto torneo
-function updateParticipantsNumber(int $data_participants, Tournament $tournament) {
+function updateParticipantsNumber(int $data_participants, Tournament $tournament):void {
 
     //Poi verifico se lo status del torneo è draft
     //se è diverso, manda errore

@@ -14,8 +14,6 @@ class Tournament extends BaseModel {
     public ?string $place = null;
     public ?string $status = null;
     public ?int $participants_number = null;
-    public ?string $description = null;
-
     /**
      * Nome della collection
      */
@@ -69,7 +67,7 @@ class Tournament extends BaseModel {
             "name" => ["required", "min:2", "max:30"],
             "year" => ["required", "numeric", "min:1901", "max:2029"],
             "place" => ['required', "min:2", "max:40"],
-            "status" => ['required', "min:2", "max:20", function($field, $value, $data) {
+            "status" => ['sometimes', "min:2", "max:20", function($field, $value, $data) {
                 //Validazione sullo stato di un torneo: deve essere tra i valori ammissibili e la transizione di stato deve essere valida
                 if($value !== null && $value !== '') {
 
@@ -82,22 +80,40 @@ class Tournament extends BaseModel {
 
                         //Controllo se lo status corrente è diverso da quello passato e se la transizione è valida
                         if($tournament !== null && $tournament->status !== $value && !$tournament->canTransitionTo($value)) {
-                            return "Impossibile cambiare lo stato del torneo, $value deve essere tra i valori ammissibili: " . implode($this->getAvailableTransitions());
+                            return "Impossibile cambiare lo stato del torneo, $value deve essere tra i valori ammissibili: " . ($tournament->getAvailableTransitions());
                         }   
                     } else return null;                    
                 }
             }],
-            "participants_number" => ['required', 'numeric', "min:2", "max:16", function($field, $value) {
+            "participants_number" => ['required', 'numeric', "min:2", "max:16", function($field, $value, $data) {
                 if($value !== null && $value !== '') {
                     //Controlliamo se il numero non è una potenza di 2
                     $is_power_of_two = ($value & ($value - 1)) === 0;
                     if(!$is_power_of_two) {
                         return "Il valore $value non è una potenza di 2";
                     }
+
+                    //Se devo abbassare il numero di partecipanti, bisogna eliminare le squadre in eccesso
+                    if(isset($data['id'])) { //prima verifico che l'id sia settatto, quindi questo controllo agirà in fase di update dove l'id è definito
+                        $tournament_id = $data['id'];
+                        $teams = TeamTournament::where("tournament_id", "=", "$tournament_id");
+
+                        //conto il numero di occorrenze e quindi squadre già iscritte
+                        $registered_teams = count($teams);
+
+                        //se questo è superiore al nuovo numero di partecipanti, la validazione va in errore
+                        if($registered_teams > $value) {
+                            return "Devi rimuovere le squadre in eccesso prima di abbassare il numero di partecipanti";
+                        }
+
+                    }
                 }
-            }],
-            "description" => ['sometimes', 'min:2', "max:255"]
+            }]
         ];
+    }
+
+    public function games() {
+        return $this->hasMany(Game::class);
     }
 
     public function teamTournaments() {

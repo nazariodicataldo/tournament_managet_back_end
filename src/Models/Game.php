@@ -37,7 +37,7 @@ class Game extends BaseModel {
     public const STATUS_WAITING = 'waiting'; // -> mancano una o più squadre
     public const STATUS_READY = 'ready'; // -> entrambe presenti
     public const STATUS_PLAYED = 'played'; // -> risultato inserito
-    public const ALLOWED_STATUS = [self::STATUS_WAITING, self::STATUS_READY, self::STATUS_PLAYED];
+    public const ALLOWED_STATUS = [Game::STATUS_WAITING, Game::STATUS_READY, Game::STATUS_PLAYED];
 
     public function __construct(array $data = []) {
         parent::__construct($data);
@@ -46,13 +46,13 @@ class Game extends BaseModel {
     //Ritorna i cambiamenti di stato possibili per ogni status della partita
     public function getAvailableTransitions(): ?string {
         
-        if($this->status === static::STATUS_WAITING) {
+        if($this->status === Game::STATUS_WAITING) {
             //waiting → ready
-            return static::STATUS_READY;
+            return Game::STATUS_READY;
                 
-        } else if($this->state === static::STATUS_READY) {
+        } else if($this->status === Game::STATUS_READY) {
             //ready → played
-            return static::STATUS_PLAYED;
+            return Game::STATUS_PLAYED;
 
         } else {
             //Se è played, la partite è terminata e non può cambiare in un altro stato
@@ -77,13 +77,10 @@ class Game extends BaseModel {
             "start" => ["sometimes", 'datetime', function($field, $value, $data) {
                 //Validazione sulla data della partita: l'anno deve essere uguale a quello del torneo
                 if($value !== null && $value !== '') {
-                    //Estraggo l'anno dalla data della partita
-                    $date = DateTime::createFromFormat("Y-m-d", $value);
-                    $year = (int)$date->format('Y');
 
                     //Mi prendo l'anno del torneo
                     $tournament = Tournament::find((int)$data['tournament_id']);
-                    return $tournament !== null && $year !== $tournament->year ? "Anno della partita superiore a quello del torneo" : null;
+                    return $tournament !== null && (int)$value !== $tournament->year ? "Anno della partita diverso da quello del torneo" : null;
                 }
             }],
             "status" => ['sometimes', 'min:2', 'max:10', function($field, $value, $data) {
@@ -92,14 +89,14 @@ class Game extends BaseModel {
 
                     //Se lo stato passato non è tra i valori ammessi, ritorna errore
                     if(!in_array(strtolower(trim($value)), static::ALLOWED_STATUS)) {
-                        return "Il valore $value non è tra i valori ammessi:" . implode(", ", static::ALLOWED_STATUS);
+                        return "Il valore $value non è tra i valori ammessi.";
                     } else if(isset($data['id'])) { ///Verifico prima se è presente l'id, nella create questo valore non è presente e quindi questo passaggio è superfluo
                         //Mi prendo l'oggetto in questione 
                         $game = Game::find((int)$data['id']); 
 
                         //Controllo se lo status corrente è diverso da quello passato e se la transizione è valida
                         if($game !== null && $game->status !== $value && !$game->canTransitionTo($value)) {
-                            return "Impossibile cambiare lo stato della partita, $value deve essere tra i valori ammissibili: " . implode($this->getAvailableTransitions());
+                            return "Impossibile cambiare lo stato della partita, $value deve essere tra i valori ammissibili: " . $game->getAvailableTransitions();
                         }   
                     } else return null;                    
                 }

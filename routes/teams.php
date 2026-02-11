@@ -20,7 +20,24 @@ use Pecee\SimpleRouter\SimpleRouter as Router;
 Router::get('/teams', function () {
     try {
         $teams = Team::all();
-        Response::success($teams)->send();
+
+        //Mi prendo tutti i giocatori collegati alla squadra
+        $result = []; //array di appoggio
+        foreach($teams as $team) {
+            $team_array = $team->toArray(); //converto l'oggetto in array associativo
+            $players = $team->players(); //mi prendo i giocatori collegati alla squadra
+
+            //Sort dei giocatori per id
+            usort($players, fn($a, $b) => $a->id <=> $b->id);
+
+            $team_array['players'] = $players; 
+
+            $result[] = $team_array; //salvo il nuovo array di squadre nell'array di appoggio
+        }
+        
+        //Ordino gli array per ordine alfabetico
+        usort($result, fn($a, $b) => $a['name'] <=> $b['name']);
+        Response::success($result)->send();
     } catch (\Exception $e) {
         Response::error('Errore nel recupero della lista squadre: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
     }
@@ -37,7 +54,13 @@ Router::get('/teams/{id}', function ($id) {
             Response::error('Squadra non trovata', Response::HTTP_NOT_FOUND)->send();
         }
 
-        Response::success($team)->send();
+        $team_array = $team->toArray(); //converto l'oggetto in array associativo
+
+        $players = $team->players(); //mi prendo i giocatori collegati alla squadra
+
+        $team_array['players'] = $players; //aggiungo i giocatori all'array della squadra
+
+        Response::success($team_array)->send();
     } catch (\Exception $e) {
         Response::error('Errore nel recupero della lista squadre: ' . $e->getMessage() . " " . $e->getFile() . " " . $e->getLine(), Response::HTTP_INTERNAL_SERVER_ERROR)->send();
     }

@@ -1,6 +1,6 @@
-# Simple Rest API
+# Tournament Manager Back End
 
-Template minimale per creare backend REST API in PHP
+Back end della Web App Tournament Manger per la gestione   
 
 ## Installazione
 
@@ -14,7 +14,7 @@ composer create-project codingspook/simple-rest-api nome-progetto
 
 1. **Configura il web server** per puntare alla directory `public/` (se non è già configurato)
 
-2. **Configura la connessione al database** in `config/database.php`
+2. **Configura la connessione al database** in `config/database.example.php`
 
 3. **Configura il CORS** in `config/cors.php`
 
@@ -29,8 +29,17 @@ nome-progetto/
 │   └── cors.php         # Configurazione CORS
 ├── routes/
 │   └── index.php        # Definizione route
+│   └── games.php        # Ruote con funzionalità CRUD della partita e per gestire l'avanzamento automatico della squadra vincitrice nel torneo
+│   └── player_teams.php # Ruote per gestire la lista di giocatori collegata ad una squadra
+│   └── players.php      # Ruote con funzionalità CRUD dei giocatori
+│   └── team_tournaments.php # Ruote con funzionalità CRUD della tabella pivot team_tournaments per risolvere la molti-a-molti tra teams e tournaments
+│   └── teams.php        # Ruote con funzionalità CRUD delle squadre
+│   └── tournaments.php  # Ruote con funzionalità CRUD dei tornei e per gestire la creazione automatica dei brackets
 ├── public/
 │   └── index.php        # Entry point
+│   ├── seeding/
+│   ├── └── players.json              # Json con valori placeholder dei giocatori per il seeding
+│   └── └── teams.json                # Json con valori placeholder delle squadre per il seeding
 ├── src/
 │   ├── bootstrap.php    # Bootstrap dell'applicazione
 │   ├── Database/
@@ -38,6 +47,11 @@ nome-progetto/
 │   │   └── JSONDB.php          # Classe JSONDB
 │   ├── Models/
 │   │   └── BaseModel.php       # Classe BaseModel
+│   │   └── Game.php            # Classe Game con validazione lato server
+│   │   └── Player.php          # Classe Player con validazione lato server
+│   │   └── Team.php            # Classe Team con validazione lato server
+│   │   └── TeamTournament.php  # Classe TeamTournament con validazione lato server
+│   │   └── Team.php            # Classe Team con validazione lato server
 │   └── Utils/
 │       ├── Request.php         # Classe Request
 │       └── Response.php        # Gestione risposte JSON
@@ -57,15 +71,3 @@ composer dump-autoload
 # Avvia server di sviluppo (PHP built-in)
 php -S localhost:8000 -t public
 ```
-
-## Licenza
-
-MIT
-
-## Supporto
-
-Per domande o problemi, consulta la documentazione o apri una issue sul repository.
-
----
-
-**Buon coding! 🚀**
