@@ -1,13 +1,13 @@
 # Tournament Manager Back End
 
-Back end della Web App Tournament Manger per la gestione   
+Back End della Web App Tournament Manger per gestire sia l'archiviazione di tornei di calcio, squadre e calciatori e sia la generazione automatica degli abbinamenti che l'avanzamento delle squadre vincitrici nel torneo. 
 
 ## Installazione
 
 ### Tramite Composer create-project
 
 ```bash
-composer create-project codingspook/simple-rest-api nome-progetto
+composer create-project codingspook/simple-rest-api torneo_back_end
 ```
 
 ### Setup iniziale
@@ -23,7 +23,7 @@ composer create-project codingspook/simple-rest-api nome-progetto
 ## Struttura del Progetto
 
 ```
-nome-progetto/
+torneo_back_end/
 ├── config/
 │   ├── database.php     # Configurazione database
 │   └── cors.php         # Configurazione CORS
