@@ -4,10 +4,10 @@ Back End della Web App Tournament Manger per gestire sia l'archiviazione di torn
 
 ## Installazione
 
-### Tramite Composer create-project
+### Installare tutte le dipendenze PHP
 
 ```bash
-composer create-project codingspook/simple-rest-api torneo_back_end
+composer composer install
 ```
 
 ### Setup iniziale
@@ -19,6 +19,8 @@ composer create-project codingspook/simple-rest-api torneo_back_end
 3. **Configura il CORS** in `config/cors.php`
 
 4. **Configura le route** in `routes/index.php`
+
+5. **Avvia server di sviluppo** php -S localhost:8000 -t public
 
 ## Struttura del Progetto
 
@@ -59,15 +61,12 @@ torneo_back_end/
 └── README.md           # Questo file
 ```
 
-## Comandi Utili
-
-```bash
-# Installa dipendenze
-composer install
-
-# Aggiorna autoload dopo aggiunta classi
-composer dump-autoload
-
-# Avvia server di sviluppo (PHP built-in)
-php -S localhost:8000 -t public
-```
+## Tecnologie e librerie utilizzate
+- PHP 8.x
+- PostgreSQL 15.x
+- PDO
+- Pecee SimpleRouter 5.x
+- Composer 2.x
+- PHP built-in server
+- Architettura (Routes → Services → Models)
+- CORS custom configuration
